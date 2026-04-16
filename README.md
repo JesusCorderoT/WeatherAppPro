@@ -1,27 +1,77 @@
-# Wheater
+# ⛅ WeatherApp Pro
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-## Development server
+WeatherApp Pro es un *dashboard* meteorológico de alto rendimiento desarrollado como una Single Page Application (SPA). Permite a los usuarios consultar datos climáticos en tiempo real de múltiples ciudades simultáneamente, ofreciendo una experiencia de usuario fluida y reactiva mediante el consumo de APIs externas.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## ✨ Características Principales
 
-## Code scaffolding
+* **🌍 Búsqueda Multiciudad:** Consulta y compara el clima de múltiples ubicaciones en paralelo utilizando programación reactiva.
+* **📊 Métricas Detalladas:** Visualización de temperatura, humedad, velocidad del viento y gráficas de pronóstico.
+* **⚡ Arquitectura Reactiva:** Gestión eficiente de flujos de datos asíncronos mediante RxJS (`forkJoin`, `switchMap`).
+* **🛡️ Manejo Resiliente de Errores:** Intercepción de fallos de red o límites de API, mostrando estados controlados y amigables en la interfaz.
+* **🔒 Seguridad de Entorno:** Gestión de API Keys mediante variables de entorno (`environment.ts`).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🛠️ Stack Tecnológico
 
-## Build
+* **Framework:** Angular 
+* **Lenguaje:** TypeScript
+* **Programación Reactiva:** RxJS
+* **Estilos:** HTML5, SCSS, Bootstrap
+* **API Externa:** [Open-Meteo API](https://open-meteo.com/) / Geocoding API
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 🚀 Instalación y Configuración Local
 
-## Running unit tests
+Sigue estos pasos para desplegar el proyecto en tu entorno de desarrollo local:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### 1. Requisitos Previos
+Asegúrate de tener instalados:
+* [Node.js](https://nodejs.org/) (versión recomendada LTS)
+* [Angular CLI](https://angular.io/cli) (`npm install -g @angular/cli`)
 
-## Running end-to-end tests
+### 2. Clonar el Repositorio
+```bash
+git clone [https://github.com/TU_USUARIO/weather-app-pro.git](https://github.com/TU_USUARIO/weather-app-pro.git)
+cd weather-app-pro
+3. Instalar Dependencias
+Bash
+npm install
+4. Configurar Variables de Entorno
+Crea o modifica los archivos de entorno en la ruta src/environments/. Necesitarás configurar los endpoints y llaves de la API (si aplica).
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Ejemplo de environment.ts:
 
-## Further help
+TypeScript
+export const environment = {
+  production: false,
+  weatherApiUrl: '[https://api.open-meteo.com/v1/forecast](https://api.open-meteo.com/v1/forecast)',
+  geocodingApiUrl: '[https://geocoding-api.open-meteo.com/v1/search](https://geocoding-api.open-meteo.com/v1/search)'
+};
+5. Desplegar Servidor de Desarrollo
+Bash
+ng serve
+Abre tu navegador y navega a http://localhost:4200/. La aplicación se recargará automáticamente si realizas cambios en el código fuente.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+🧠 Arquitectura y Patrones Implementados
+Este proyecto fue estructurado siguiendo principios Clean Code y modularidad, inspirado en arquitecturas sólidas empresariales:
+
+Servicios (Services): Aislamiento estricto de la lógica de negocio y llamadas HTTP en capas de servicios inyectables.
+
+Manejo de Suscripciones: Uso de la tubería async y buenas prácticas de "unsubscribe" para prevenir fugas de memoria (Memory Leaks).
+
+Tipado Estricto: Interfaces y Modelos bien definidos para garantizar la integridad de las respuestas JSON del servidor.
+
+🤖 Desarrollo Asistido por IA
+Este proyecto integra Inteligencia Artificial como Pair Programmer durante su ciclo de vida, utilizada estratégicamente para:
+
+Optimizar la resolución de condiciones de carrera en peticiones HTTP concurrentes (RxJS).
+
+Refactorizar estructuras de código para cumplir con estándares de tipado estricto.
+
+Estructurar el manejo global de excepciones en el lado del cliente.
+
+📄 Licencia
+Este proyecto es de código abierto y está disponible bajo la licencia MIT.

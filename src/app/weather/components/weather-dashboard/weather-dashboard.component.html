@@ -1,0 +1,97 @@
+<div class="dashboard">
+  <!-- Header / Top Panel -->
+  <header class="dashboard-header">
+    <div class="title">
+      <h1>Panel Meteorológico Pro</h1>
+    </div>
+    <div class="summary-metrics">
+      <div class="metric">
+        <span class="label">TOTAL CIUDADES</span>
+        <span class="value">{{ totalCities }}</span>
+      </div>
+      <div class="metric">
+        <span class="label">PROMEDIO TEMP</span>
+        <span class="value">{{ averageTemp }}°{{ scale }}</span>
+      </div>
+      <div class="metric">
+        <span class="label">UNIDAD</span>
+        <span class="value">{{ scale === 'C' ? 'Celsius' : 'Fahrenheit' }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- City Cards Grid -->
+  <main class="dashboard-content">
+    
+    <div class="loading-state" *ngIf="cities.length === 0">
+      <div class="spinner"></div>
+      <p>Cargando ciudades...</p>
+    </div>
+
+    <div class="cities-grid" *ngIf="cities.length > 0">
+      <app-city-card 
+        *ngFor="let city of cities"
+        [city]="city"
+        [scale]="scale"
+        [isSelected]="selectedCity?.name === city.name"
+        (cardClick)="selectCity($event)"
+      ></app-city-card>
+    </div>
+
+    <!-- Chart Section -->
+    <section class="metrics-section" *ngIf="selectedCity && !selectedCity.hasError && lineChartData.datasets.length > 0">
+      <div class="metrics-header">
+        <h2>Métricas Detalladas: {{ selectedCity.name }} (Últimas 6 horas)</h2>
+        <span class="axis-label">↑ Temperatura (°{{ scale }})</span>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+          [type]="'line'">
+        </canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Controls -->
+  <footer class="dashboard-controls">
+    <div class="controls-row">
+      <div class="add-city-container">
+        <button *ngIf="!isAddingCity" class="control-btn add-btn" (click)="showAddCityInput()">
+          Agregar Ciudad
+        </button>
+        <div class="add-city-form" *ngIf="isAddingCity">
+          <input 
+            #newCityInput
+            type="text" 
+            [(ngModel)]="newCityName" 
+            placeholder="Ej. París" 
+            (keyup.enter)="confirmAddCity()"
+          />
+          <button class="search-action-btn" (click)="confirmAddCity()">Buscar</button>
+        </div>
+      </div>
+
+      <div class="scale-toggle">
+        <span class="label">Escala</span>
+        <button 
+          class="toggle-btn" 
+          [class.active]="scale === 'C'" 
+          (click)="toggleScale('C')">
+          Celsius
+        </button>
+        <button 
+          class="toggle-btn" 
+          [class.active]="scale === 'F'" 
+          (click)="toggleScale('F')">
+          Fahrenheit
+        </button>
+      </div>
+    </div>
+    
+    <div class="controls-row center">
+      <button class="control-btn clear-btn" (click)="clearCache()">Limpiar Caché</button>
+    </div>
+  </footer>
+</div>

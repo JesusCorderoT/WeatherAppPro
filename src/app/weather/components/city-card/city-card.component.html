@@ -1,0 +1,33 @@
+<div class="city-card" [class.selected]="isSelected" (click)="onClick()" *ngIf="!city.hasError; else errorState">
+  <div class="header">
+    <h3 class="city-name">{{ city.name }}</h3>
+    <span class="weather-icon"><i [ngClass]="weatherIcon"></i></span>
+  </div>
+  
+  <div class="temperature">
+    {{ displayTemperature }}°
+  </div>
+  
+  <div class="details">
+    <p>Humedad: {{ city.humidity }}%</p>
+    <p *ngIf="city.windSpeed">Viento: {{ city.windSpeed }} km/h</p>
+  </div>
+  
+  <div class="mini-chart">
+    <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+      <path [attr.d]="'M0,15 Q25,5 50,15 T100,10'" fill="transparent" stroke="#5E81AC" stroke-width="2"/>
+    </svg>
+  </div>
+</div>
+
+<ng-template #errorState>
+  <div class="city-card error" (click)="onClick()">
+    <div class="header">
+      <h3 class="city-name">{{ city.name }}</h3>
+      <span class="weather-icon"><i class="bi bi-exclamation-triangle"></i></span>
+    </div>
+    <div class="details">
+      <p>Error cargando datos</p>
+    </div>
+  </div>
+</ng-template>

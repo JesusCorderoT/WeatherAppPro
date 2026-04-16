@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { WeatherDashboardComponent } from './weather/components/weather-dashboard/weather-dashboard.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [WeatherDashboardComponent],
+  template: '<app-weather-dashboard></app-weather-dashboard>'
 })
 export class AppComponent {
   title = 'wheater';

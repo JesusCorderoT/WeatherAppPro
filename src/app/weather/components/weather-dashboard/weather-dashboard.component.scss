@@ -1,0 +1,220 @@
+.dashboard {
+  background-color: #1a1b26;
+  border-radius: 20px;
+  min-height: 80vh;
+  padding: 30px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  width: 98%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .summary-metrics {
+      display: flex;
+      gap: 30px;
+
+      .metric {
+        display: flex;
+        flex-direction: column;
+
+        .label {
+          font-size: 0.75rem;
+          color: #a0a0a0;
+          font-weight: 600;
+          text-transform: uppercase;
+          margin-bottom: 5px;
+        }
+
+        .value {
+          font-size: 1.2rem;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .dashboard-content {
+    flex: 1;
+
+    .loading-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid rgba(255,255,255,0.1);
+        border-top-color: #2b50d0;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      p {
+        color: #a0a0a0;
+      }
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .metrics-section {
+      background-color: transparent;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+      .metrics-header {
+        margin-bottom: 20px;
+        
+        h2 {
+          font-size: 1.2rem;
+          font-weight: 600;
+          margin: 0 0 5px 0;
+        }
+        
+        .axis-label {
+          font-size: 0.8rem;
+          color: #a0a0a0;
+        }
+      }
+
+      .chart-container {
+        height: 250px;
+        width: 100%;
+        position: relative;
+      }
+    }
+  }
+
+  .dashboard-controls {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      &.center {
+        justify-content: center;
+      }
+    }
+
+    .control-btn {
+      background-color: #313140;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background-color 0.2s, transform 0.1s;
+      outline: none;
+
+      &:hover {
+        background-color: #3a3a4d;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      &.clear-btn {
+        width: 100%;
+      }
+    }
+
+    .add-city-container {
+      width: 200px;
+      height: 42px;
+
+      .add-city-form {
+        display: flex;
+        height: 100%;
+
+        input {
+          flex: 1;
+          background-color: #2b2b36;
+          border: 1px solid #3a3a4d;
+          border-right: none;
+          border-radius: 30px 0 0 30px;
+          padding: 0 15px;
+          color: #fff;
+          outline: none;
+          
+          &:focus {
+            border-color: #5E81AC;
+          }
+        }
+
+        .search-action-btn {
+          background-color: #5E81AC;
+          color: white;
+          border: none;
+          padding: 0 15px;
+          border-radius: 0 30px 30px 0;
+          cursor: pointer;
+          font-weight: 500;
+          
+          &:hover {
+            background-color: #4c6a8f;
+          }
+        }
+      }
+    }
+
+    .scale-toggle {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .label {
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .toggle-btn {
+        background-color: transparent;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        outline: none;
+        border-radius: 20px;
+
+        &.active {
+          background-color: #2b50d0; /* Azul intenso */
+          border: 1px solid #4a6ee0;
+        }
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
